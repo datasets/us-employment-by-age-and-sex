@@ -155,7 +155,7 @@
             "text": "label",
             "fontSize": 11,
             "textAnchor": "start",
-            "dy": -12
+            "dy": -24
           },
           {
             "type": "text",
