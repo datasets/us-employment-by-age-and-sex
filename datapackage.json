@@ -1,7 +1,7 @@
 {
   "name": "us-employment-by-age-and-sex",
   "title": "US employment rates by age and sex since 1948",
-  "description": "In 1960 only a third of American women aged 25–34 had a job, fewer than women in their 40s and 50s; today three in four do, as many as women aged 35–54. The share of women and men in each age group who are employed, every year since 1948, from the Bureau of Labor Statistics' Current Population Survey.",
+  "description": "In 1960 only a third of American women aged 25–34 had a job, fewer than women in their 40s and 50s; in 2025 three in four did, about as many as women aged 35–54. The share of women and men in each age group who are employed, every year since 1948, from the Bureau of Labor Statistics' Current Population Survey.",
   "licenses": [
     {
       "name": "US-PD",
@@ -37,7 +37,7 @@
           {
             "name": "year",
             "type": "year",
-            "description": "Calendar year (annual average of monthly estimates)."
+            "description": "Calendar year. BLS annual-average employment divided by annual-average population; 2025 averages 11 months, without October."
           },
           {
             "name": "age_group",
@@ -77,8 +77,8 @@
   "views": [
     {
       "name": "women-25-34-vs-45-54",
-      "title": "In 1960 a third of American women aged 25–34 had a job; now three in four do",
-      "description": "Share of women employed, by age group, annual average, United States.",
+      "title": "In 1960 a third of American women aged 25–34 had a job; in 2025 three in four did",
+      "description": "Share of women employed, by age group, annual average, United States. 2025 averages 11 months (no survey in October 2025).",
       "resources": [
         "employment-rate-by-age-and-sex"
       ],
