@@ -1,0 +1,180 @@
+{
+  "name": "us-employment-by-age-and-sex",
+  "title": "US employment rates by age and sex since 1948",
+  "description": "In 1960 only a third of American women aged 25–34 had a job, fewer than women in their 40s and 50s; today three in four do, as many as women aged 35–54. The share of women and men in each age group who are employed, every year since 1948, from the Bureau of Labor Statistics' Current Population Survey.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: work of the US federal government (Bureau of Labor Statistics). Credit: US Bureau of Labor Statistics, Current Population Survey.",
+      "path": "https://www.bls.gov/opub/copyright-information.htm"
+    }
+  ],
+  "sources": [
+    {
+      "title": "BLS Labor Force Statistics from the Current Population Survey (LN database), employment-population ratios, not seasonally adjusted",
+      "path": "https://download.bls.gov/pub/time.series/ln/"
+    },
+    {
+      "title": "BLS, Labor Force Statistics from the Current Population Survey (concepts and definitions)",
+      "path": "https://www.bls.gov/cps/definitions.htm"
+    }
+  ],
+  "status": "structured",
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "path": "data/employment-rate-by-age-and-sex.csv",
+      "name": "employment-rate-by-age-and-sex",
+      "title": "Share of US women and men employed, by age group and year, 1948–2025",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year (annual average of monthly estimates)."
+          },
+          {
+            "name": "age_group",
+            "type": "string",
+            "description": "Age group in years: 16+ (all), 16-19, 20-24, then ten-year groups 25-34 to 55-64 and 65+ (from 1948), and five-year groups 25-29 to 70-74 and 75+ (from 1994)."
+          },
+          {
+            "name": "age_from",
+            "type": "integer",
+            "description": "Lowest age in the group."
+          },
+          {
+            "name": "age_to",
+            "type": "integer",
+            "description": "Highest age in the group; empty for open-ended groups (16+, 65+, 75+)."
+          },
+          {
+            "name": "women",
+            "type": "number",
+            "unit": "percent",
+            "description": "Employment-population ratio for women: employed women as a percentage of the civilian non-institutional population of women in the age group. BLS annual average."
+          },
+          {
+            "name": "men",
+            "type": "number",
+            "unit": "percent",
+            "description": "Employment-population ratio for men, defined as for women."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "age_group"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "women-25-34-vs-45-54",
+      "title": "In 1960 a third of American women aged 25–34 had a job; now three in four do",
+      "description": "Share of women employed, by age group, annual average, United States.",
+      "resources": [
+        "employment-rate-by-age-and-sex"
+      ],
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 50,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            100
+          ],
+          "label": "Share of women employed (%)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "women",
+            "filter": [
+              {
+                "field": "age_group",
+                "eq": "25-34"
+              }
+            ],
+            "stroke": "#111827",
+            "sort": "year"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "women",
+            "filter": [
+              {
+                "field": "age_group",
+                "eq": "45-54"
+              }
+            ],
+            "stroke": "#8b929d",
+            "sort": "year"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1960,
+                "women": 33.7,
+                "label": "Aged 25–34: 34%"
+              }
+            ],
+            "x": "year",
+            "y": "women",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dy": 18
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1960,
+                "women": 47.7,
+                "label": "Aged 45–54: 48%"
+              }
+            ],
+            "x": "year",
+            "y": "women",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dy": -12
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "women": 74.6,
+                "label": "75%"
+              }
+            ],
+            "x": "year",
+            "y": "women",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dy": -12
+          }
+        ]
+      }
+    }
+  ]
+}
